@@ -4,23 +4,6 @@ A ready-to-clone Terraform project that provisions a [Komodor Klaudia](https://k
 
 The example uses **agent-tunnel connectivity**: the Komodor agent in your cluster reads a token from a file path on the agent pod, exchanges it at your STS / OIDC token-exchange endpoint, and forwards the resulting access token to your internal MCP server. The default file path is the Kubernetes projected service-account token, but any JWT readable by the agent pod works.
 
-```mermaid
-sequenceDiagram
-  participant Klaudia as Klaudia (Komodor control plane)
-  participant Agent as Komodor Agent (in your cluster)
-  participant STS as Token-exchange endpoint
-  participant MCP as MCP server
-
-  Klaudia->>Agent: Fetch subject token (JWT from file)
-  Agent->>STS: POST token_url with subject_token
-  STS-->>Agent: access_token + token_type
-  Agent-->>Klaudia: access_token + token_type
-  Klaudia->>Agent: Tool call via agent tunnel
-  Agent->>MCP: "Authorization: {token_type} {access_token}"
-  MCP-->>Agent: Tool result
-  Agent-->>Klaudia: Response
-```
-
 ## Prerequisites
 
 - A Komodor account and an API key — generate one in the [API Keys settings page](https://app.komodor.com/settings/api-keys).
