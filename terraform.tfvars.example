@@ -1,0 +1,17 @@
+komodor_api_key = "00000000-0000-0000-0000-000000000000"
+
+# komodor_api_url = "https://api.eu.komodor.com"
+
+provider_cluster = "my-hub-cluster"
+
+mcp_server_url = "http://internal-mcp.svc.cluster.local:8080/mcp"
+mcp_transport  = "streamable-http"
+
+token_url = "https://auth.example.com/oauth2/token"
+audience  = "internal-mcp"
+
+# subject_token_path = "/var/run/secrets/kubernetes.io/serviceaccount/token"
+
+# skill_name         = "mcp-token-exchange-skill"
+# skill_description  = "Skill that lets Klaudia call an internal MCP server authenticated via RFC 8693 token exchange."
+# integration_name   = "mcp-token-exchange"
